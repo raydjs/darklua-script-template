@@ -1,4 +1,4 @@
-# Eclipsis
+# project-name
 
 Created by: <b>napoleonbomb</b>  
 Authored by: <b>ray</b>
