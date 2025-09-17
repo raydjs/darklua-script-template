@@ -80,6 +80,11 @@ do
         end,
     })
 
+    local GunMods = LocalTab:AddRightGroupbox("Laser Drills")
+    GunMods:AddCheckbox("Repeathitscan", { Text = "Enable Repeat Hitscan" })
+    GunMods:AddSlider("RepeathitscanValue", { Text = "Set Repeats", Default = 1, Min = 1, Max = 100 })
+    GunMods:AddCheckbox("ToMousePosition", { Text = "To Mouse Position" })
+
     local SilentAimSection = AimbotTab:AddLeftGroupbox("Silent Aim")
     SilentAimSection:AddCheckbox("SilentAim", { Text = "Silent Aim" }):AddKeyPicker("SilentAimKey", {
         Text = "Silent Aim",
@@ -172,6 +177,7 @@ do
         local silentaim = require("./core/silentaim").new()
         local damageindicator = require("./core/damageindicator").new()
         local visuals = require("./core/visuals").new()
+        -- local laserdrill = require("./core/laserdrill").new()
         local artillery = require("./core/artillery").new()
 
         for name, value in
@@ -194,6 +200,7 @@ do
         pipeextender:start()
         spawnpoint:start()
         silentaim:start()
+        -- laserdrill:start()
         damageindicator:start()
 
         RunService.RenderStepped:Connect(LPH_NO_VIRTUALIZE(function()
